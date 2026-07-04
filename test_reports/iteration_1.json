@@ -1,0 +1,37 @@
+{
+  "summary": "Frontend E2E smoke test on ChainVote. Landing → /verify → /fingerprint → /vote → /vote-success flow works up to navigation, but the vote-success-panel selector timed out after successful navigation in a repeat run (first run reached vote-success-panel fine per browser evidence up to that step; a follow-up run navigated to /vote-success URL but panel selector did not become visible within 5s). Admin flows and remaining pages were partially tested in an earlier run before a manifesto click timeout stopped that run. Combining both runs, most critical UI paths look functional but vote-success rendering needs re-verification.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "Landing loads with hero + navbar; hero-cta-vote navigates to /verify",
+    "Invalid aadhaar (<12 digits) shows toast error",
+    "Valid 12-digit aadhaar + name → aadhaar-verified-panel shown and auto-redirects to /fingerprint",
+    "Fingerprint panel visible; percentage progresses; auto-redirects to /vote",
+    "Voting page renders 6 candidate cards (verified visually)",
+    "candidate-search-input filters candidates (0 results for 'zzzzzz')",
+    "manifesto-btn opens manifesto-modal; manifesto-close-btn closes it",
+    "vote-btn opens vote-confirm-modal; vote-confirm-btn navigates to /vote-success URL"
+  ],
+  "failed": [
+    {
+      "area": "VoteSuccess page",
+      "issue": "After navigate to /vote-success, [data-testid=vote-success-panel] not visible within 5s in one run (URL matched, but panel selector wait_for_selector timed out).",
+      "evidence": "Playwright: Page.wait_for_selector timeout for vote-success-panel after wait_for_url('**/vote-success') passed. Screenshot post-timeout showed /verify page, suggesting a possible redirect or re-render.",
+      "priority": "MEDIUM"
+    }
+  ],
+  "not_tested_due_to_blocker": [
+    "Explorer validate-chain-btn / tamper-demo-btn",
+    "Results winner-panel, chain-status-badge, export-results-btn",
+    "Admin login → dashboard stat cards",
+    "Admin candidates add/edit/delete",
+    "Admin blockchain page buttons",
+    "Admin logout"
+  ],
+  "action_items": [
+    "Re-verify VoteSuccess renders vote-success-panel reliably immediately after cast vote — inspect whether location.state is preserved and no unintended redirect occurs.",
+    "Re-run remaining admin, explorer, and results flows after vote-success is confirmed stable."
+  ],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "~62% (8/13 critical checks passed; rest not fully tested)"},
+  "retest_needed": true,
+  "full_testing_deferred": true
+}
