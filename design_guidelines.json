@@ -1,0 +1,122 @@
+{
+  "theme": "Dark",
+  "archetype": "Archetype 7 (Electric & Neon) + Archetype 5 (Luxury) Hybrid",
+  "description": "A high-end, dark futuristic glassmorphism UI for a Blockchain E-Voting System. Focus on deep navy/midnight backgrounds with premium blue/purple glowing gradients, avoiding the cheap 'fintech-bro' look by using high-contrast borders and premium typography.",
+  "colors": {
+    "background": "#0B0C10",
+    "surface": "#1A1B26",
+    "primary": "#3B82F6",
+    "primary_gradient": "bg-gradient-to-r from-blue-600 to-purple-600",
+    "secondary": "#8B5CF6",
+    "accent": "#00F0FF",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#9CA3AF",
+    "border": "rgba(255, 255, 255, 0.1)",
+    "glass_background": "rgba(255, 255, 255, 0.03)"
+  },
+  "typography": {
+    "heading_font": "Unbounded",
+    "body_font": "Outfit",
+    "mono_font": "JetBrains Mono",
+    "heading_scale": "fluid (text-4xl to text-6xl)",
+    "tracking": "tracking-tight for headings",
+    "weights": "Unbounded (700 for main, 500 for sub), Outfit (400 for body, 300 for soft text)"
+  },
+  "glassmorphism_recipe": {
+    "backdrop_blur": "backdrop-blur-xl",
+    "background_color": "bg-white/5",
+    "border": "border border-white/10",
+    "shadow": "shadow-[0_8px_32px_rgba(0,0,0,0.37)]",
+    "inner_glow": "shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]"
+  },
+  "layout_blueprint": {
+    "global": {
+      "spacing": "Generous (p-8 to p-12 for sections)",
+      "grid": "Bento Grid style (asymmetric) for dashboard overviews",
+      "radius": "rounded-2xl to rounded-3xl for cards"
+    },
+    "pages": [
+      {
+        "name": "Landing Page",
+        "description": "Hero section with large Unbounded heading, glowing orb background (blue/purple), glass CTA buttons."
+      },
+      {
+        "name": "Aadhaar Verification & Fingerprint",
+        "description": "Centered glass card. Input fields with border-b only or subtle glass inputs. Animated fingerprint scan using Framer Motion (pulse and scanning line)."
+      },
+      {
+        "name": "Voting Dashboard",
+        "description": "Grid of candidate cards. Each card uses glassmorphism recipe. Hover effects: slight lift, border glows primary color. Vote Confirmation in a glass modal."
+      },
+      {
+        "name": "Admin Dashboard",
+        "description": "Sidebar navigation. Top metrics using glass cards. Chart.js for data visualization. Candidate CRUD table with minimalist rows."
+      },
+      {
+        "name": "Results Page",
+        "description": "Winner announcement with prominent gradient text. Animated counter for votes (Framer Motion). Bar charts showing distribution."
+      },
+      {
+        "name": "Blockchain Explorer",
+        "description": "Vertical timeline of blocks. Blocks show hash data in JetBrains Mono. 'Validate' button triggers chain verification animation."
+      }
+    ]
+  },
+  "animations": {
+    "library": "framer-motion",
+    "page_transition": {
+      "initial": { "opacity": 0, "y": 20 },
+      "animate": { "opacity": 1, "y": 0 }
+    },
+    "hover_card": "hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-all duration-300",
+    "fingerprint_scan": "Vertical scanning line with y-axis loop, opacity pulse on fingerprint icon."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "stroke-width: 1.5, size: 24px default"
+  },
+  "image_urls": [
+    {
+      "category": "Candidate Portrait 1",
+      "url": "https://images.unsplash.com/flagged/photo-1553642618-de0381320ff3",
+      "description": "Man in suit jacket sitting down"
+    },
+    {
+      "category": "Candidate Portrait 2",
+      "url": "https://images.pexels.com/photos/26872232/pexels-photo-26872232.jpeg",
+      "description": "Studio portrait of a confident young man in a blue suit, thinking pose."
+    },
+    {
+      "category": "Candidate Portrait 3",
+      "url": "https://images.pexels.com/photos/37148308/pexels-photo-37148308.jpeg",
+      "description": "Confident business professional in a blue suit and tie, smiling."
+    },
+    {
+      "category": "Candidate Portrait 4",
+      "url": "https://images.unsplash.com/photo-1734456611474-13245d164868?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0JTIwd29tYW4lMjBpbiUyMHN1aXR8ZW58MHx8fHwxNzgzMTU4MjU1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "A woman sitting at a desk with a laptop computer"
+    },
+    {
+      "category": "Candidate Portrait 5",
+      "url": "https://images.unsplash.com/photo-1614786269829-d24616faf56d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0JTIwd29tYW4lMjBpbiUyMHN1aXR8ZW58MHx8fHwxNzgzMTU4MjU1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "woman in black long sleeve shirt and black pants"
+    },
+    {
+      "category": "Candidate Portrait 6",
+      "url": "https://images.unsplash.com/photo-1604904612715-47bf9d9bc670?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0JTIwd29tYW4lMjBpbiUyMHN1aXR8ZW58MHx8fHwxNzgzMTU4MjU1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "woman in black suit jacket"
+    }
+  ],
+  "testing": {
+    "data_testid_rule": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": [
+    "Use standard HTML/Tailwind for Landing pages with high-end glassmorphism styling, not just default Shadcn cards.",
+    "For the dashboard/admin, heavily customize Shadcn components (tables, dialogs, dropdowns) to match the glassmorphism dark theme (override bg colors with bg-white/5 and add backdrop-blur).",
+    "Use Chart.js for all charts as explicitly requested by the user.",
+    "Use Framer Motion for the animated fingerprint scan, vote confirmation modals, and page transitions.",
+    "Implement the blockchain logic in pure JavaScript (or TS if permitted, but JS is specified in rules) with SHA-256 for the explorer.",
+    "Never use raw images without an image tag. Use the exact URLs provided for candidate portraits.",
+    "Follow the glassmorphism recipe exactly to ensure a premium look rather than muddy transparency."
+  ]
+}
