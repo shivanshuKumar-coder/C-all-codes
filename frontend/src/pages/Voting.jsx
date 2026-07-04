@@ -13,7 +13,7 @@ export default function Voting() {
   const [selected, setSelected] = useState(null);
   const [manifestoOpen, setManifestoOpen] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { voter, clearVoter } = useVoter();
+  const { voter } = useVoter();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -38,7 +38,6 @@ export default function Voting() {
       const res = await castVote(voter.aadhaar, selected.id);
       toast.success("Vote recorded on the blockchain");
       navigate("/vote-success", { state: { block: res.block, candidate: selected } });
-      clearVoter();
     } catch (err) {
       toast.error(err?.response?.data?.detail || "Vote failed");
       if (err?.response?.status === 403) {

@@ -1,12 +1,20 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CheckCircle2, Boxes, ArrowRight } from "lucide-react";
 import Navbar from "../components/Navbar";
+import { useVoter } from "../context/VoterContext";
 
 export default function VoteSuccess() {
   const location = useLocation();
   const { block, candidate } = location.state || {};
+  const { clearVoter } = useVoter();
+
+  useEffect(() => {
+    // Clear voter session after they've successfully landed on the success page
+    clearVoter();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="relative min-h-screen flex items-center justify-center px-4 pt-24">
